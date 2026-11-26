@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerardo Urdaneta Cubero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an executive profile read by headhunters and CEOs in seconds, calm and exact
+   IDEA a metro map: the career as one line, each organisation a station, each mandate a coloured line
+   PICTURE the career line drawn full width; picking a mandate recolours the line and lights the stations that prove it
+   COLOUR white ground, black ink, line colours red / blue / green / amber for the four mandates; night #0e1116
+   TYPE Figtree 800 for name and figures + Figtree text
+   LAYOUT name and pitch across the top, contact on the right; mandate chips, then the map full width, then six figures; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0b0b0c,#f2f3f5);--mut:light-dark(#555a61,#a6acb5);--rule:light-dark(#e2e4e8,#272c34);--panel:light-dark(#f4f5f6,#151a21);--ceo:#e6261f;--ops:#0a5cff;--ai:#00a05a;--board:#ffb400;--sel:var(--ink)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+nav.top .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:500;padding:6px 0}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px Figtree,sans-serif;background:none;color:var(--ink);border:0;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,g:focus-visible{outline:3px solid var(--ops);outline-offset:2px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+h1{font-size:clamp(36px,5.2vw,58px);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+.pitch{font-size:clamp(18px,1.9vw,22px);line-height:1.35;margin:0;max-width:44ch;font-weight:500}
+.sub{color:var(--mut);margin:10px 0 0;max-width:68ch}
+.cta{display:flex;flex-direction:column;gap:10px;align-items:stretch;min-width:240px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+.note{font-size:14px;color:var(--mut);min-height:1.4em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 6px}
+.chips .lbl{font-weight:600;margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--c,var(--ink));flex:none}
+.chip[aria-pressed=true]{border-color:var(--c,var(--ink));box-shadow:inset 0 0 0 1.5px var(--c,var(--ink));background:color-mix(in srgb,var(--c,var(--ink)) 10%,var(--bg))}
+.count{color:var(--mut);margin:4px 0 0;font-size:15px}
+.fig{position:relative;height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;fill:var(--ink);font-family:Figtree,sans-serif}
+.st{cursor:pointer}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:18px}
+.f{padding:18px 24px 18px 0;border-bottom:1px solid var(--rule);transition:opacity .25s}
+.f b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.f span{display:block;color:var(--mut);font-size:15px;margin-top:6px;max-width:26ch}
+.dots{display:inline-flex;gap:4px;margin-top:8px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.f .dots{display:flex;margin-top:10px}
+.dim{opacity:.3}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance;max-width:34ch}
+.lead{color:var(--mut);margin:0 0 28px;max-width:68ch;font-size:17px}
+.alt{background:var(--panel)}
+.exp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 48px;padding:28px 0;border-top:1px solid var(--rule)}
+.exp:first-of-type{border-top:2px solid var(--ink)}
+.exp h3{font-size:22px;line-height:1.15;margin:0 0 4px;font-weight:800;display:flex;align-items:center;gap:10px}
+.exp h3 .ring{width:16px;height:16px;border-radius:50%;border:4px solid var(--ink);flex:none;background:var(--bg)}
+.exp .role{font-weight:600;margin:0}
+.exp .yrs{color:var(--mut);margin:2px 0 0;white-space:nowrap}
+.exp ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.exp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;transition:opacity .25s}
+.exp li .dots{margin-top:7px;flex-wrap:wrap;align-content:start}
+.prev{font-size:14px;color:var(--mut);margin:0 0 10px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.stack{display:grid;gap:0;border-top:2px solid var(--ink)}
+.stack div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.stack dt,.stack .k{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
+.tag{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);font-size:14px;font-weight:500;white-space:nowrap}
+.alt .tag{background:var(--bg)}
+.human{margin-top:24px;padding:20px;border-radius:12px;background:var(--bg);border:1px solid var(--rule)}
+.human h3{margin:0 0 6px;font-size:18px}
+.human p{margin:0;color:var(--mut)}
+.hnum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:16px!important;padding-top:16px;border-top:1px solid var(--rule)}
+.hnum b{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--ink);white-space:nowrap}
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink)}
+.gov div{padding:20px 0;border-bottom:1px solid var(--rule);transition:opacity .25s}
+.gov h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.gov p{margin:0;color:var(--mut)}
+.reach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 32px;align-items:center;margin-top:28px}
+.reach b{font-size:clamp(36px,5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.edu{display:grid;border-top:2px solid var(--ink)}
+.edu div{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.edu .y{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.edu .i{color:var(--mut)}
+.contact{background:#0b0b0c;color:#f2f3f5}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact h2{color:#fff}
+.contact .lead{color:#b7bcc4;margin-bottom:0}
+.mail{font-size:clamp(22px,3vw,34px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere;margin:18px 0 0;display:block;color:#fff}
+.contact .btn{background:#fff;color:#0b0b0c;border-color:#fff}
+.contact .btn.ghost{background:transparent;color:#fff}
+.contact .note{color:#b7bcc4}
+footer{padding:18px max(5vw,16px);color:#b7bcc4;background:#0b0b0c;border-top:1px solid #272c34;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:900px){.head,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cta{flex-direction:row;flex-wrap:wrap;min-width:0}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.exp{grid-template-columns:minmax(0,1fr)}.gov{grid-template-columns:minmax(0,1fr)}.edu div{grid-template-columns:90px minmax(0,1fr)}.edu .i{grid-column:2}.stack div{grid-template-columns:minmax(0,1fr);gap:6px}.reach{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc article{border:1.5px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.svc .n{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.svc .n i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.svc article:first-child{border:2px solid var(--ink)}
+.svc h3{margin:0;font-size:20px;line-height:1.2;font-weight:800}
+.svc .when{font-weight:600;margin:0}
+.svc p{margin:0;color:var(--mut)}
+.svc .fit{margin-top:auto;padding-top:10px;border-top:1px solid var(--rule);font-size:15px}
+@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.f,.exp li,.gov div{transition:none}}
+
+/* Restyle "revista ejecutiva": white masthead with the name as cover title, steel-blue band and blocks, black panel holding the career line; Montserrat + Inter */
+:root{--sb:#3B8FBF;--ceo:#E5533D;--ops:#4F7DF0;--ai:#1FA88E;--board:#E0A526;--k:#0D1117}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,.btn,.chip,.lang button{font-family:Inter,system-ui,sans-serif!important}
+svg text{font-family:Inter,sans-serif}
+.brand,h1,h2,h3,.f b,.hnum b,.reach b{font-family:Montserrat,"Arial Black",Arial,sans-serif}
+.brand{font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:15px}
+.mast{padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(32px,4vw,64px)}
+.issue{display:flex;align-items:center;gap:16px;color:var(--mut);font-size:15px;margin-bottom:22px}
+.issue .rl{flex:1;height:2px;background:var(--sb);max-width:620px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.mast h1 span{display:block}
+.mast h1{font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.5vw,64px);line-height:.95;letter-spacing:-.02em;margin:0 0 18px}
+.bandb{background:var(--sb);color:#fff;padding:12px 18px;margin:0 0 16px;max-width:none;font-weight:600;font-size:clamp(17px,1.6vw,20px);line-height:1.35}
+.mast .sub{margin:0 0 22px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 24px;padding-top:18px;border-top:1px solid var(--rule)}
+.cols h3{font-size:17px;font-weight:800;text-transform:uppercase;margin:0 0 6px}
+.cols p{margin:0;font-size:15px;color:var(--mut)}
+.mast .cta{flex-direction:row;flex-wrap:wrap;min-width:0}
+.btn{border-radius:2px}
+.mast .btn:not(.ghost){background:var(--k);border-color:var(--k);color:#fff}
+.photo{position:relative;margin:8px 0 0;padding:0 0 18px 18px}
+.photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.photo .blk{position:absolute;left:0;bottom:0;width:58%;height:46%;background:var(--k)}
+.dark{position:relative;overflow:hidden;--bg:#0D1117;--ink:#F3F5F8;--mut:#A3ACB9;--rule:#2A313C;color-scheme:dark;background:#0D1117;color:var(--ink)}
+.dark .blk2{position:absolute;top:0;right:max(5vw,16px);width:min(220px,30vw);height:56px;background:var(--sb)}
+.dark h2{color:#fff}
+.dark .chip{background:transparent;border-color:#323A46;color:#F3F5F8}
+.dark .chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.dark .figs{border-top:2px solid var(--sb)}
+.dark .f{border-bottom-color:#232A34}
+h2{font-weight:800;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.02em;position:relative;padding-top:22px}
+h2::before{content:"";position:absolute;left:0;top:0;width:36px;height:8px;background:var(--sb)}
+.f b{font-weight:800;letter-spacing:-.02em}
+.exp h3,.svc h3,.gov h3,.human h3{font-weight:800;letter-spacing:-.01em}
+.svc article{border-radius:0}
+.svc article:first-child{background:var(--k);color:#F3F5F8;border-color:var(--k);box-shadow:inset 0 6px 0 var(--sb)}
+.svc article:first-child p,.svc article:first-child .when{color:#C9D1DB}
+.svc article:first-child .n i{background:var(--sb)!important}
+.svc article:first-child .fit{border-top-color:#2A313C}
+.human{background:var(--k);color:#F3F5F8;border-color:var(--k);border-radius:0}
+.human p{color:#C9D1DB}
+.human .hnum b{color:#5FB3E0}
+.hnum{border-top-color:#2A313C!important}
+.contact,footer{background:#0D1117}
+.contact .btn{border-radius:2px}
+.anim .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dash 1.6s cubic-bezier(.65,0,.25,1) forwards}
+.anim .ln.br{animation-delay:1.1s;animation-duration:.6s}
+.anim .st,.anim .term{opacity:0;animation:fade .5s ease forwards}
+.anim .st:nth-of-type(1){animation-delay:.2s}.anim .st:nth-of-type(2){animation-delay:.55s}.anim .st:nth-of-type(3){animation-delay:.9s}.anim .st:nth-of-type(4){animation-delay:1.2s}.anim .st:nth-of-type(5){animation-delay:1.5s}.anim .term{animation-delay:1.6s}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media(max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr);row-gap:14px}.mast h1{margin:0}.photo{max-width:420px}.mtext{display:contents}.mgrid h1{order:1}.photo{order:2}.bandb{order:3}.mast .sub{order:4}.cols{order:5}.mast .cta{order:6}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(prefers-reduced-motion:reduce){.anim .ln,.anim .st,.anim .term{animation:none;stroke-dashoffset:0;opacity:1}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Principal">
+  <div class="wrap">
+    <span class="brand">G. Urdaneta Cubero</span>
+    <div class="links">
+      <a href="#servicios" data-k="n0">Servicios</a>
+      <a href="#trayectoria" data-k="n1">Trayectoria</a>
+      <a href="#ia" data-k="n2">IA aplicada</a>
+      <a href="#gobernanza" data-k="n3">Gobernanza</a>
+      <a href="#formacion" data-k="n4">Formación</a>
+      <a href="#contacto" data-k="n5">Contacto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button id="l-es" aria-pressed="true">ES</button>
+      <button id="l-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="mast" id="inicio">
+  <div class="wrap">
+    <div class="issue"><span class="rl"></span><span data-k="issue">Perfil ejecutivo · Noviembre 2026</span></div>
+    <div class="mgrid">
+      <div class="mtext">
+        <h1><span>Gerardo Arturo</span> <span>Urdaneta Cubero</span></h1>
+        <p class="pitch bandb" data-k="pitch">Ejecutivo C-level de transformación e IA para empresas en Latinoamérica y organizaciones lideradas por latinos en EE. UU.</p>
+        <p class="sub" data-k="sub">Llevo más de una década entrando a organizaciones para transformarlas: banca, telecomunicaciones, seguros, biotecnología y real estate, en 9 países. Entiendo cómo trabajan los equipos latinoamericanos y cómo integrarlos con las prácticas y exigencias del mercado estadounidense. Con base en Miami, con disponibilidad para viajar y para reubicarme en EE. UU. o Latinoamérica. Autorizado para trabajar en EE. UU. sin patrocinio de visa.</p>
+        <div class="cols">
+          <div><h3 data-k="c1h">Transformación</h3><p data-k="c1p">52 corporaciones asesoradas en 9 países, de la banca a las telecomunicaciones.</p></div>
+          <div><h3 data-k="c2h">IA aplicada</h3><p data-k="c2p">Adopción de IA generativa y agéntica, empezando por los líderes.</p></div>
+          <div><h3 data-k="c3h">Liderazgo</h3><p data-k="c3p">Equipos de hasta 480 personas y 260 líderes evaluados con NBI.</p></div>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#servicios" data-k="svcbtn">Cómo podemos trabajar juntos</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/gerardourdanetacubero/" rel="noopener" data-k="li">Ver LinkedIn</a>
+          <button class="btn ghost" id="copy1" data-k="copy">Copiar email</button>
+          <p class="note" id="note1" aria-live="polite"></p>
+        </div>
+      </div>
+      <figure class="photo"><span class="blk" aria-hidden="true"></span><img src="gerardo.jpg" width="720" height="720" alt="Gerardo Arturo Urdaneta Cubero"></figure>
+    </div>
+  </div>
+</header>
+
+<section class="band dark" id="mapa">
+  <span class="blk2" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 data-k="h-map">Trayectoria en un vistazo</h2>
+    <div class="chips" role="group" aria-labelledby="mlbl">
+      <span class="lbl" id="mlbl" data-k="mlbl">Ver el perfil según el cargo:</span>
+      <div id="chips" style="display:contents"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="fig" id="fig"><svg id="map" role="img" aria-label="Mapa de trayectoria"></svg></div>
+    <div class="figs" id="figs"></div>
+  </div>
+</section>
+
+<section class="band" id="servicios">
+  <div class="wrap">
+    <h2 data-k="h-svc">Cómo podemos trabajar juntos</h2>
+    <p class="lead" data-k="l-svc">Desde una posición ejecutiva permanente hasta un primer proyecto: el formato que mejor se ajuste a su empresa.</p>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band alt" id="trayectoria">
+  <div class="wrap">
+    <h2 data-k="h-exp">Trayectoria: banca, consultoría en transformación cultural y digital, e incubación y aceleración de startups</h2>
+    <p class="lead" data-k="l-exp">Cada logro lleva los colores de los cargos que respalda. Elija un cargo arriba para ver solo la evidencia relevante.</p>
+    <div id="exps"></div>
+  </div>
+</section>
+
+<section class="band" id="ia">
+  <div class="wrap two">
+    <div>
+      <h2 data-k="h-ai">Adopción de IA generativa y agéntica en toda la organización</h2>
+      <p class="lead" data-k="l-ai">Facilito la adopción de la IA generativa y agéntica de forma transversal en la operación. Acompaño y entreno a los líderes para transformar sus estilos de pensamiento y comprender mejor las nuevas tecnologías: las ventajas de automatizar flujos de trabajo, el gobierno efectivo de los proyectos de transformación digital y la hibridación entre personas e inteligencia artificial.</p>
+      <div class="human">
+        <h3 data-k="h-hum">El lado humano del cambio</h3>
+        <p data-k="p-hum">Es lo que más me apasiona. Mi especialización en neurociencias aplicadas a las organizaciones (NBI Practitioner) me permite facilitar programas de liderazgo digital, porque la adopción de la IA es, ante todo, un proyecto de gestión del cambio.</p>
+        <p class="hnum"><b>260</b><span data-k="hnum">líderes han pasado por la evaluación NBI en mis programas: ha sido la clave del éxito de mis asesorías.</span></p>
+      </div>
+    </div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="band alt" id="gobernanza">
+  <div class="wrap">
+    <h2 data-k="h-gov">Gobernanza, asesoría a juntas y voz pública</h2>
+    <p class="lead" data-k="l-gov">Experiencia de directorio en el sector financiero y asesoría estratégica a grupos empresariales líderes de Latinoamérica.</p>
+    <div class="gov" id="gov"></div>
+    <div class="reach">
+      <b data-k="reachn">9 países · 10+ industrias</b>
+      <div>
+        <p style="margin:0 0 10px;color:var(--mut)" data-k="reacht">Transformaciones organizacionales en EE. UU., España y Latinoamérica.</p>
+        <div class="tags" id="inds"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="formacion">
+  <div class="wrap">
+    <h2 data-k="h-edu">Formación ejecutiva continua, de INCAE a proptech</h2>
+    <p class="lead" data-k="l-edu">Programas de alta dirección, negociación y neurociencias, actualizados de forma continua hasta 2023.</p>
+    <div class="edu" id="edu"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2 data-k="h-ct">Estoy listo para integrarme a su equipo directivo e innovar juntos</h2>
+      <p class="lead" data-k="l-ct">Estoy disponible para una posición C-level permanente en empresas de Latinoamérica y EE. UU., en transformación digital, operaciones e IA. Si su organización todavía no tiene el cargo abierto, también puedo empezar como ejecutivo interino o fraccional. Conversemos, con total confidencialidad.</p>
+      <span class="mail">gerardo.a.urdaneta@gmail.com</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="mailto:gerardo.a.urdaneta@gmail.com" data-k="write">Escribir un email</a>
+      <a class="btn ghost" id="wa" href="https://wa.me/17863069365" rel="noopener">WhatsApp</a>
+      <button class="btn ghost" id="copy2" data-k="copy">Copiar email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/gerardourdanetacubero/" rel="noopener">LinkedIn</a>
+      <p class="note" id="note2" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Gerardo Arturo Urdaneta Cubero</span><span>linkedin.com/in/gerardourdanetacubero</span></div></footer>
+
+<script>
+{
+const T={
+es:{issue:'Perfil ejecutivo · Noviembre 2026',c1h:'Transformación',c1p:'52 corporaciones asesoradas en 9 países, de la banca a las telecomunicaciones.',c2h:'IA aplicada',c2p:'Adopción de IA generativa y agéntica, empezando por los líderes.',c3h:'Liderazgo',c3p:'Equipos de hasta 480 personas y 260 líderes evaluados con NBI.','h-map':'Trayectoria en un vistazo',n0:'Servicios',svcbtn:'Cómo podemos trabajar juntos','h-svc':'Cómo podemos trabajar juntos','l-svc':'Desde una posición ejecutiva permanente hasta un primer proyecto: el formato que mejor se ajuste a su empresa.',n1:'Trayectoria',n2:'IA aplicada',n3:'Gobernanza',n4:'Formación',n5:'Contacto',
+pitch:'Ejecutivo C-level de transformación e IA para empresas en Latinoamérica y organizaciones lideradas por latinos en EE. UU.',
+sub:'Llevo más de una década entrando a organizaciones para transformarlas: banca, telecomunicaciones, seguros, biotecnología y real estate, en 9 países. Entiendo cómo trabajan los equipos latinoamericanos y cómo integrarlos con las prácticas y exigencias del mercado estadounidense. Con base en Miami, con disponibilidad para viajar y para reubicarme en EE. UU. o Latinoamérica. Autorizado para trabajar en EE. UU. sin patrocinio de visa.',
+li:'Ver LinkedIn',copy:'Copiar email',write:'Escribir un email',mlbl:'Ver el perfil según el cargo:',all:'Perfil completo',
+cnt:(n,m)=>m?`${n} logros respaldan el cargo de ${m}.`:'Toque una estación del mapa para ir a su detalle.',
+'h-exp':'Trayectoria: banca, consultoría en transformación cultural y digital, e incubación y aceleración de startups','l-exp':'Cada logro lleva los colores de los cargos que respalda. Elija un cargo arriba para ver solo la evidencia relevante.',
+'h-ai':'Adopción de IA generativa y agéntica en toda la organización','l-ai':'Facilito la adopción de la IA generativa y agéntica de forma transversal en la operación. Acompaño y entreno a los líderes para transformar sus estilos de pensamiento y comprender mejor las nuevas tecnologías: las ventajas de automatizar flujos de trabajo, el gobierno efectivo de los proyectos de transformación digital y la hibridación entre personas e inteligencia artificial.',
+'h-hum':'El lado humano del cambio','p-hum':'Es lo que más me apasiona. Mi especialización en neurociencias aplicadas a las organizaciones (NBI Practitioner) me permite facilitar programas de liderazgo digital, porque la adopción de la IA es, ante todo, un proyecto de gestión del cambio.',
+hnum:'líderes han pasado por la evaluación NBI en mis programas: ha sido la clave del éxito de mis asesorías.',
+'h-gov':'Gobernanza, asesoría a juntas y voz pública','l-gov':'Experiencia de directorio en el sector financiero y asesoría estratégica a grupos empresariales líderes de Latinoamérica.',
+reachn:'9 países · 10+ industrias',reacht:'Transformaciones organizacionales en EE. UU., España y Latinoamérica.',
+'h-edu':'Formación ejecutiva continua, de INCAE a proptech','l-edu':'Programas de alta dirección, negociación y neurociencias, actualizados de forma continua hasta 2023.',
+'h-ct':'Estoy listo para integrarme a su equipo directivo e innovar juntos','l-ct':'Estoy disponible para una posición C-level permanente en empresas de Latinoamérica y EE. UU., en transformación digital, operaciones e IA. Si su organización todavía no tiene el cargo abierto, también puedo empezar como ejecutivo interino o fraccional. Conversemos, con total confidencialidad.',
+copied:'Email copiado.',manual:'Copie manualmente: gerardo.a.urdaneta@gmail.com',earlier:'Experiencia ejecutiva anterior',today:'Hoy',map:'Mapa de trayectoria profesional'},
+en:{issue:'Executive profile · November 2026',c1h:'Transformation',c1p:'52 companies advised across 9 countries, from banking to telecom.',c2h:'Applied AI',c2p:'Generative and agentic AI adoption, starting with leaders.',c3h:'Leadership',c3p:'Teams of up to 480 people and 260 leaders assessed with NBI.','h-map':'Career at a glance',n0:'Services',svcbtn:'How we can work together','h-svc':'How we can work together','l-svc':'From a permanent executive role to a first project: the format that best fits your company.',n1:'Career',n2:'Applied AI',n3:'Governance',n4:'Education',n5:'Contact',
+pitch:'C-level transformation & AI executive for companies across Latin America and Latino-led organizations in the U.S.',
+sub:'For more than a decade I have stepped into organizations to transform them: banking, telecom, insurance, biotech and real estate, across 9 countries. I understand how Latin American teams work and how to integrate them with U.S. market practices and expectations. Based in Miami; open to travel and relocation within the U.S. or Latin America. Authorized to work in the U.S. without sponsorship.',
+li:'View LinkedIn',copy:'Copy email',write:'Send an email',mlbl:'View the profile by role:',all:'Full profile',
+cnt:(n,m)=>m?`${n} achievements support the ${m} role.`:'Tap a station on the map to jump to its detail.',
+'h-exp':'Career: banking, cultural and digital transformation consulting, and startup incubation and acceleration','l-exp':'Each achievement carries the colors of the roles it supports. Pick a role above to see only the relevant evidence.',
+'h-ai':'Generative and agentic AI adoption across the organization','l-ai':'I drive the adoption of generative and agentic AI across operations. I coach and train leaders to shift their thinking styles and better understand new technologies: the advantages of workflow automation, effective governance of digital transformation projects, and the hybridization of people and artificial intelligence.',
+'h-hum':'The human side of change','p-hum':'It is what I am most passionate about. My specialization in applied organizational neuroscience (NBI Practitioner) lets me facilitate digital leadership programs, because AI adoption is, above all, a change-management project.',
+hnum:'leaders have taken the NBI assessment in my programs; it has been the key to the success of my advisory work.',
+'h-gov':'Governance, board advisory and public voice','l-gov':'Board experience in the financial sector and strategic advisory to leading Latin American business groups.',
+reachn:'9 countries · 10+ industries',reacht:'Organizational transformations in the U.S., Spain and Latin America.',
+'h-edu':'Continuous executive education, from INCAE to proptech','l-edu':'Senior management, negotiation and neuroscience programs, continuously updated through 2023.',
+'h-ct':'I’m ready to join your leadership team and innovate together','l-ct':'I am available for a permanent C-level role at companies in Latin America and the U.S., in digital transformation, operations and AI. If your organization does not have the role open yet, I can also start as an interim or fractional executive. Let’s talk, in full confidence.',
+copied:'Email copied.',manual:'Copy it manually: gerardo.a.urdaneta@gmail.com',earlier:'Earlier executive experience',today:'Today',map:'Career map'}};
+
+const M=[
+{id:'ceo',c:'var(--ceo)',es:'CEO / Presidencia',en:'CEO / President'},
+{id:'ops',c:'var(--ops)',es:'COO / Operaciones',en:'COO / Operations'},
+{id:'ai',c:'var(--ai)',es:'Transformación digital e IA',en:'Digital & AI transformation'},
+{id:'board',c:'var(--board)',es:'Junta directiva y asesoría',en:'Board & advisory'}];
+const MC=Object.fromEntries(M.map(m=>[m.id,m.c]));
+
+const FIG=[
+{v:'+2,017%',t:['ceo'],es:'ingresos en 6 años en DIGITEL (US$850K → US$18M)',en:'revenue in 6 years at DIGITEL (US$850K → US$18M)'},
+{v:'3x',t:['ceo','ops'],es:'resultados financieros de Banco Exterior en dos ciclos estratégicos',en:'financial results at Banco Exterior over two strategic cycles'},
+{v:'US$65M',t:['ops','ai'],es:'en infraestructura telecom; cobertura de datos al 92% del país',en:'in telecom infrastructure; data coverage to 92% of the country'},
+{v:'+150%',t:['ops','ai'],es:'ingresos mensuales en biotecnología (Puerto Rico) vía automatización',en:'monthly revenue in biotech (Puerto Rico) through automation'},
+{v:'480',t:['ops','ceo'],es:'personas lideradas en 10 áreas core',en:'people led across 10 core areas'},
+{v:'52',t:['board','ai','ceo'],es:'corporaciones asesoradas en 9 países, con Innova BUCC y ATXA Innovation',en:'corporations advised across 9 countries, with Innova BUCC and ATXA Innovation'}];
+
+const ST=[
+{id:'bcb',n:'Bancaribe',y:{es:'Antes de 2007',en:'Before 2007'},r:{es:'VP de Banca Electrónica, Clientes y Calidad',en:'VP, Electronic Banking, Customers & Quality'},prev:1,b:[
+{t:['ops'],es:'Dirigí un equipo de 240 personas en la estrategia integral de servicio al cliente e implementé el CRM corporativo para escalar ventas cruzadas y rentabilidad por usuario.',en:'Led a 240-person team executing the end-to-end customer service strategy and rolled out the corporate CRM to scale cross-selling and profitability per customer.'},
+{t:['ai'],es:'Encabecé la transformación digital de los canales de atención: modernización del internet banking, plataformas de autoservicio y actualización de medios de pago.',en:'Headed the digital transformation of service channels: internet banking modernization, self-service platforms and upgraded payment methods.'},
+{t:['ops'],es:'Co-lideré el proyecto de eficiencia operativa derivado de la alianza estratégica Bancaribe–Scotiabank (Canadá), integrando estándares internacionales.',en:'Co-led the operational efficiency program born from the Bancaribe–Scotiabank (Canada) strategic alliance, integrating international standards.'},
+{t:['ceo'],es:'Co-dirigí la gestión del cambio cultural y la renovación de la identidad de marca, alineando la visión de calidad y satisfacción del cliente en toda la organización.',en:'Co-directed cultural change management and the brand identity renewal, aligning the quality and customer satisfaction vision at every level.'}]},
+{id:'bex',n:'Banco Exterior',y:{es:'2007 – 2014',en:'2007 – 2014'},r:{es:'Vicepresidente de Innovación y Estrategia Corporativa',en:'Vice President, Innovation & Corporate Strategy'},b:[
+{t:['ceo','ops'],es:'Lideré el diseño y despliegue de la estrategia corporativa integral en dos ciclos de 3 años, y formé parte del equipo que triplicó los resultados financieros del banco mediante la automatización agresiva de procesos operativos y canales de distribución, y el posicionamiento estratégico de marca y servicios.',en:'Led the design and rollout of the end-to-end corporate strategy over two 3-year cycles, and was part of the team that tripled the bank’s financial results through aggressive automation of operating processes and distribution channels, and strategic brand and service positioning.'},
+{t:['ops','ceo'],es:'Dirigí un equipo multidisciplinario de 480 personas en 10 áreas core (Inteligencia de Negocios, Innovación, Publicidad, Medios de Pago y RRHH, entre otras) y un portafolio de 25 proyectos corporativos de alta complejidad.',en:'Led a 480-person multidisciplinary team across 10 core areas (Business Intelligence, Innovation, Advertising, Payments and HR, among others) and a portfolio of 25 high-complexity corporate projects.'},
+{t:['ai'],es:'Lideré la implementación de CRM y Datawarehouse: mejor segmentación de clientes, más ventas cruzadas y migración de transacciones a canales digitales más rentables.',en:'Led the CRM and data warehouse implementation: sharper customer segmentation, stronger cross-selling and transactions shifted to more profitable digital channels.'},
+{t:['ceo','board'],es:'Creé Mundo Sin Igual (2008–2014), el programa de responsabilidad social del banco, con cinco pilares: salud, educación, cultura, deporte y ecología. Benefició a más de 10,000 personas de escasos recursos con apoyo a 6 hospitales y financiamiento a fundaciones de niños con cáncer, mujeres con cáncer de mama, niños en situación de calle u orfandad y adultos mayores, y con jornadas de limpieza de playas y reforestación de bosques.',en:'Created Mundo Sin Igual (2008–2014), the bank’s social responsibility program, built on five pillars: health, education, culture, sports and ecology. It reached more than 10,000 low-income people through support for 6 hospitals and funding for foundations serving children with cancer, women with breast cancer, street and orphaned children, and seniors, along with beach clean-ups and forest reforestation.'},
+{t:['ceo'],es:'Co-lideré la transformación cultural y de marca con Great Place to Work: 1er banco para trabajar en Venezuela y 10º en Latinoamérica.',en:'Co-led the cultural and brand transformation with Great Place to Work: #1 bank to work for in Venezuela and #10 in Latin America.'}]},
+{id:'ibc',n:'Innova BUCC',y:{es:'2014 – 2016',en:'2014 – 2016'},r:{es:'Presidente Ejecutivo',en:'Executive President'},b:[
+{t:['ceo','ai','board'],es:'Lideré la consultoría estratégica de 27 corporaciones en 6 países: reestructuración de cultura organizacional, automatización de procesos operativos y transformación digital de modelos de negocio.',en:'Led strategic consulting for 27 corporations in 6 countries: organizational culture restructuring, operating process automation and digital transformation of business models.'}]},
+{id:'atxa',n:'ATXA Innovation',y:{es:'2016 – hoy',en:'2016 – present'},r:{es:'CEO y Fundador',en:'CEO & Founder'},b:[
+{t:['ceo','ai','board'],es:'Asesoría estratégica a 25 corporaciones desde ATXA Innovation, que se suman a las 27 de Innova BUCC para un total de 52 en 9 países. Entre los proyectos más relevantes:',en:'Strategic advisory to 25 corporations through ATXA Innovation, adding to the 27 at Innova BUCC for a total of 52 across 9 countries. Highlights include:'},
+{t:['ops','ai'],es:'En EE. UU., dirigí la automatización de procesos para 4 agencias de seguros (P&C, vida y salud) y el desarrollo de soluciones proptech y aplicaciones web para una empresa de real estate y una mortgage company, además de plataformas de e-commerce y aplicaciones web para seguridad electrónica.',en:'In the U.S., led process automation for 4 insurance agencies (P&C, life and health) and the development of proptech solutions and web applications for a real estate firm and a mortgage company, plus e-commerce platforms and web applications for electronic security.'},
+{t:['ceo'],es:'Como co-líder y asesor de proyecto, impulsé el crecimiento de ingresos de DIGITEL en 2,017% (de US$850K a US$18M en 6 años) con la investigación, diseño y ejecución de dos ciclos estratégicos consecutivos.',en:'As project co-lead and advisor, drove 2,017% revenue growth at DIGITEL (Venezuela) (from US$850K to US$18M in 6 years) by researching, designing and executing two consecutive strategic cycles.'},
+{t:['ops','ai'],es:'Como co-líder y asesor de proyecto, lideré el despliegue de infraestructura de DIGITEL con inversiones de US$65M: cobertura de datos al 92% del territorio, tecnología modernizada, mayor conocimiento del cliente e inteligencia de negocios, y consumo de datos multiplicado con segmentación, alianzas, omnicanalidad y servicios de valor agregado.',en:'As project co-lead and advisor, led a US$65M infrastructure rollout for DIGITEL: data coverage to 92% of the country, modernized technology, deeper customer insight and business intelligence, and multiplied data usage through segmentation, partnerships, omnichannel and value-added services.'},
+{t:['ops','ai'],es:'Optimicé operaciones e incrementé ingresos en 150% (de US$1.8M a US$4.5M mensuales entre 2021 y 2023) en una empresa de biotecnología en Puerto Rico, mediante automatización de procesos y modernización de planta.',en:'Optimized operations and grew revenue 150% (from US$1.8M to US$4.5M per month between 2021 and 2023) at a Puerto Rico biotech company through process automation and plant modernization.'},
+{t:['ceo'],es:'Gestioné y optimicé presupuestos de marketing de US$3.5M anuales durante 4 años, mejorando el posicionamiento corporativo y la percepción de marca interna y externa.',en:'Managed and optimized US$3.5M annual marketing budgets for 4 years, improving corporate positioning and internal and external brand perception.'},
+{t:['ceo','board'],es:'Levanté US$1.5M de capital para una startup tecnológica en República Dominicana con el desarrollo estratégico y lanzamiento de su aplicación insurtech; hoy domina el mercado de seguros online.',en:'Raised US$1.5M for a tech startup in the Dominican Republic through the strategy and launch of its insurtech app; it now leads the online insurance market.'}]},
+{id:'eco',n:'ECOEM',y:{es:'2017 – 2021',en:'2017 – 2021'},r:{es:'Director General, Ecosistema de Emprendimientos',en:'Managing Director, Venture Ecosystem'},branch:1,b:[
+{t:['ceo','ai','board'],es:'Dirigí el embudo de incubación para evaluar y desarrollar emprendimientos tecnológicos de economía de plataformas y aplicaciones, escalándolos hasta convertirlos en empresas estructuradas listas para capital de riesgo.',en:'Ran the incubation funnel to assess and build platform-economy and app ventures, scaling them into structured companies ready for venture capital.'}]}];
+
+const STACK=[
+{es:'Modelos y agentes',en:'Models & agents',v:['Anthropic Claude','Gemini','GPT','Grok','Microsoft Copilot','NotebookLM','Opus AI']},
+{es:'Automatización e integración',en:'Automation & integration',v:['n8n','APIs','AWS']},
+{es:'Voz y video con IA',en:'AI voice & video',v:['Synthflow','Synthesia','HeyGen','Videobolt']},
+{es:'Gestión y producción',en:'Management & production',v:['Google Workspace','Microsoft 365','Asana','Canva','SurveyMonkey','Final Cut','RØDE']}];
+
+const GOV=[
+{t:['board'],es:['Juntas directivas','Ex miembro de la Junta Directiva de Suiche 7B (red de interconexión bancaria) y de la Asociación Bancaria de Venezuela.'],en:['Board seats','Former board member of Suiche 7B (interbank network) and of the Venezuelan Banking Association.']},
+{t:['board','ceo'],es:['Asesoría a juntas directivas','Consultor estratégico de líderes empresariales en DIGITEL, Protinal, Fondo de Valores Inmobiliarios y Grupo ARCA.'],en:['Board advisory','Strategic advisor to business leaders at DIGITEL, Protinal, Fondo de Valores Inmobiliarios and Grupo ARCA.']},
+{t:['board'],es:['Liderazgo de opinión','Ex director y columnista de innovación y emprendimiento en Analítica.com y Efecto Cocuyo.'],en:['Thought leadership','Former director and columnist on innovation and entrepreneurship at Analítica.com and Efecto Cocuyo.']},
+{t:['board','ceo'],es:['Academia y desarrollo ejecutivo','Profesor invitado de postgrado en la Universidad Central de Venezuela. Facilitador de programas de liderazgo, comunicaciones disruptivas y planificación estratégica para alta gerencia.'],en:['Academia & executive development','Visiting graduate professor at Universidad Central de Venezuela. Facilitator of leadership, disruptive communication and strategic planning programs for senior management.']}];
+
+const INDS={es:['Banca','Seguros','Telecomunicaciones','Mortgage','Biomedicina','Petróleo','Biotecnología','Insurtech','Farmacéuticas','Fondos de inversión inmobiliaria','y otras'],en:['Banking','Insurance','Telecom','Mortgage','Biomedicine','Oil & gas','Biotech','Insurtech','Pharmaceuticals','Real estate investment funds','and more']};
+
+const EDU=[
+['2023',{es:'Especialización en Proptech',en:'Proptech specialization'},'University of Miami'],
+['2020',{es:'Human Capital: Managing the Remote Workplace',en:'Human Capital: Managing the Remote Workplace'},'Silicon Valley Innovation Center'],
+['2019',{es:'Especialización en Neurociencias Cognitivas',en:'Cognitive neuroscience specialization'},'Florida International University · Whole Brain USA'],
+['2017',{es:'Certificación Internacional NBI Practitioner',en:'International NBI Practitioner certification'},'Kobus Neethling Institute'],
+['2013',{es:'Programa de Formación para Altos Directivos',en:'Senior Executive Program'},'INCAE Business School, Miami'],
+['2011',{es:'Programa Avanzado de Gerencia',en:'Advanced Management Program'},'IESA, Venezuela'],
+['2010–2011',{es:'Diplomado en Inteligencia Emocional y Negociación',en:'Diploma in Emotional Intelligence & Negotiation'},'EPICE, España'],
+['2005',{es:'Especialización en el Modelo de Negociación de Harvard',en:'Harvard Negotiation Model specialization'},''],
+['1998',{es:'Psicología',en:'Psychology'},'Universidad Central de Venezuela'],
+['1995',{es:'Técnico Superior Universitario en Informática',en:'Associate degree in Computer Science'},'Colegio Universitario Monseñor de Talavera']];
+
+const SVC=[
+{c:'var(--ink)',es:{n:'Integración plena',h:'Posición ejecutiva permanente',w:'Tiempo completo',p:'Me integro a su equipo directivo como COO, Chief Transformation Officer o líder de transformación digital e IA, para construir resultados de largo plazo desde adentro.',f:'Ideal para organizaciones que buscan un líder comprometido con su crecimiento.'},en:{n:'Full integration',h:'Permanent executive role',w:'Full time',p:'I join your leadership team as COO, Chief Transformation Officer or digital transformation & AI leader, building long-term results from the inside.',f:'Ideal for organizations seeking a leader committed to their growth.'}},
+{c:'var(--ceo)',es:{n:'Momentos críticos',h:'Ejecutivo interino',w:'3 a 12 meses · tiempo completo',p:'Para una expansión internacional, la llegada a EE. UU., una integración, una reestructuración o la salida inesperada de un ejecutivo clave.',f:'Puede convertirse en una posición permanente.'},en:{n:'Critical moments',h:'Interim executive',w:'3 to 12 months · full time',p:'For an international expansion, a U.S. market entry, an integration, a restructuring or the unexpected departure of a key executive.',f:'Can become a permanent role.'}},
+{c:'var(--ops)',es:{n:'Recurrente',h:'COO o Chief Transformation & AI Officer fraccional',w:'1 a 2 días por semana · pago mensual',p:'Lidero la ejecución junto a su equipo directivo: procesos, tecnología, adopción de IA y gestión del cambio, a una fracción del costo de un ejecutivo a tiempo completo.',f:'Ideal para empresas en crecimiento; puede ser el primer paso hacia una integración permanente.'},en:{n:'Ongoing',h:'Fractional COO or Chief Transformation & AI Officer',w:'1 to 2 days a week · monthly retainer',p:'I lead execution alongside your leadership team: processes, technology, AI adoption and change management, at a fraction of the cost of a full-time executive.',f:'Ideal for growing companies; it can be the first step toward a permanent role.'}},
+{c:'var(--ai)',es:{n:'Para empezar',h:'Diagnóstico de transformación e IA',w:'4 a 6 semanas · precio fijo',p:'Un mapa claro de dónde su operación pierde tiempo y dinero, qué procesos automatizar con IA y en qué orden. Termina con un plan de acción de 90 días.',f:'Ideal para conocernos con un primer proyecto concreto.'},en:{n:'To get started',h:'Transformation & AI diagnostic',w:'4 to 6 weeks · fixed fee',p:'A clear map of where your operation loses time and money, which processes to automate with AI and in what order. It ends with a 90-day action plan.',f:'Ideal for getting to know each other through a first concrete project.'}}];
+let L='es',sel='';
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let animDone=false;
+try{L=localStorage.getItem('gu-lang')||'es';sel=localStorage.getItem('gu-m')||''}catch(e){}
+if(!T[L])L='es';if(sel&&!MC[sel])sel='';
+
+const $=s=>document.querySelector(s);
+const has=t=>!sel||t.includes(sel);
+const dots=t=>`<span class="dots" aria-hidden="true">${t.map(x=>`<i style="background:${MC[x]}"></i>`).join('')}</span>`;
+const stHas=s=>s.b.some(b=>has(b.t));
+
+function render(){
+  document.documentElement.lang=L;
+  $('#l-es').setAttribute('aria-pressed',L==='es');$('#l-en').setAttribute('aria-pressed',L==='en');
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=T[L][el.dataset.k];if(typeof v==='string')el.textContent=v});
+  $('#map').setAttribute('aria-label',T[L].map);
+  $('#wa').href='https://wa.me/17863069365?text='+encodeURIComponent(L==='es'?'Hola Gerardo, vi su perfil ejecutivo y me gustaría conversar.':'Hi Gerardo, I saw your executive profile and would like to talk.');
+  $('#chips').innerHTML=[{id:'',c:'var(--ink)',es:T.es.all,en:T.en.all},...M].map(m=>`<button class="chip" data-m="${m.id}" style="--c:${m.c}" aria-pressed="${sel===m.id}"><i></i>${m[L]}</button>`).join('');
+  const n=ST.reduce((a,s)=>a+s.b.filter(b=>has(b.t)).length,0)+GOV.filter(g=>has(g.t)).length;
+  const mm=M.find(m=>m.id===sel);
+  $('#count').textContent=T[L].cnt(n,mm?mm[L]:'');
+  $('#figs').innerHTML=FIG.map(f=>`<div class="f${has(f.t)?'':' dim'}"><b>${f.v}</b><span>${f[L]}</span>${dots(f.t)}</div>`).join('');
+  const order=['atxa','eco','ibc','bex','bcb'];
+  let prevShown=false;
+  $('#exps').innerHTML=order.map(id=>{const s=ST.find(x=>x.id===id);
+    const pre=s.prev&&!prevShown?(prevShown=true,`<p class="prev">${T[L].earlier}</p>`):'';
+    return `<article class="exp" id="exp-${s.id}"><div>${pre}<h3><span class="ring" style="${sel&&stHas(s)?`border-color:${MC[sel]}`:''}"></span>${s.n}</h3><p class="role">${s.r[L]}</p><p class="yrs">${s.y[L]}</p></div><ul>${s.b.map(b=>`<li class="${has(b.t)?'':'dim'}">${dots(b.t)}<span>${b[L]}</span></li>`).join('')}</ul></article>`}).join('');
+  $('#svc').innerHTML=SVC.map(x=>{const t=x[L];return `<article><span class="n" style="--c:${x.c}"><i></i>${t.n}</span><h3>${t.h}</h3><p class="when">${t.w}</p><p>${t.p}</p><p class="fit">${t.f}</p></article>`}).join('');
+  $('#stack').innerHTML=STACK.map(g=>`<div><span class="k">${g[L]}</span><span class="tags">${g.v.map(v=>`<span class="tag">${v}</span>`).join('')}</span></div>`).join('');
+  $('#gov').innerHTML=GOV.map(g=>`<div class="${has(g.t)?'':'dim'}"><h3>${dots(g.t)}${g[L][0]}</h3><p>${g[L][1]}</p></div>`).join('');
+  $('#inds').innerHTML=INDS[L].map(i=>`<span class="tag">${i}</span>`).join('');
+  $('#edu').innerHTML=EDU.map(e=>`<div><span class="y">${e[0]}</span><span>${e[1][L]}</span><span class="i">${e[2]}</span></div>`).join('');
+  draw();
+}
+
+const svg=$('#map'),fig=$('#fig');
+function draw(){
+  const W=svg.clientWidth;if(!W)return;
+  const vert=W<540;
+  const want=vert?470:270;
+  if(fig.clientHeight!==want){fig.style.height=want+'px';}
+  const H=want;
+  const lc=sel?MC[sel]:'#5FB3E0';
+  const main=['bcb','bex','ibc','atxa'].map(id=>ST.find(s=>s.id===id));
+  const eco=ST.find(s=>s.id==='eco');
+  const P={};let path='',branch='',out='';
+  if(!vert){
+    const x0=70,x1=W-70,ym=H*0.6,step=(x1-x0)/4;
+    main.forEach((s,i)=>P[s.id]={x:x0+step*i,y:ym,up:i%2===0});
+    P.today={x:x1,y:ym,up:true};
+    const ax=P.atxa.x,d=Math.min(H*0.36,step*0.6),ey=ym-d;
+    P.eco={x:ax+d,y:ey,up:true};
+    path=`M${x0-30},${ym}H${x1}`;
+    branch=`M${ax},${ym}L${ax+d},${ey}`;
+  }else{
+    const x=34,y0=36,y1=H-30,step=(y1-y0)/5;
+    main.forEach((s,i)=>P[s.id]={x,y:y0+step*i});
+    P.eco={x:x+30,y:y0+step*4};P.today={x,y:y1};
+    path=`M${x},${y0-20}V${y1}`;
+    branch=`M${x},${P.atxa.y}L${x+30},${P.atxa.y+30}V${P.eco.y}`;
+  }
+  const station=(s,p,big)=>{
+    const on=!sel||stHas(s),fill=sel&&on?MC[sel]:'var(--bg)',stroke=on?(sel?MC[sel]:'var(--ink)'):'var(--rule)';
+    const op=on?1:.45;let tx,ty1,ty2,anc;
+    if(vert){tx=p.x+(s.branch?28:40);anc='start';ty1=p.y-2;ty2=p.y+17}
+    else{anc='middle';tx=p.x;if(p.up){ty1=p.y-44;ty2=p.y-25}else{ty1=p.y+40;ty2=p.y+59}}
+    return `<g class="st" tabindex="0" role="link" data-go="${s.id}" opacity="${op}" aria-label="${s.n}, ${s.y[L]}"><circle cx="${p.x}" cy="${p.y}" r="${big?13:11}" fill="${fill}" stroke="${stroke}" stroke-width="5"/><text x="${tx}" y="${ty1}" text-anchor="${anc}" font-weight="800" font-size="16">${s.n}</text><text x="${tx}" y="${ty2}" text-anchor="${anc}" font-size="14" style="fill:var(--mut)">${s.y[L]}</text></g>`;
+  };
+  out+=`<path class="ln" pathLength="1" d="${path}" fill="none" stroke="${lc}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  out+=`<path class="ln br" pathLength="1" d="${branch}" fill="none" stroke="${sel&&!stHas(eco)?'var(--rule)':lc}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  main.forEach(s=>out+=station(s,P[s.id],s.id==='atxa'));
+  out+=station(eco,P.eco);
+  const t=P.today;
+  out+=`<g class="term">`+(vert?`<rect x="${t.x-14}" y="${t.y-7}" width="28" height="14" rx="7" fill="${lc}"/><text x="${t.x+40}" y="${t.y+5}" font-weight="800" font-size="16">${T[L].today}</text>`
+           :`<rect x="${t.x-7}" y="${t.y-18}" width="14" height="36" rx="7" fill="${lc}"/><text x="${t.x}" y="${t.y-30}" text-anchor="middle" font-weight="800" font-size="16">${T[L].today}</text>`)+`</g>`;
+  svg.innerHTML=out;
+  if(!animDone&&!RM){animDone=true;svg.classList.add('anim');setTimeout(()=>svg.classList.remove('anim'),2600)}
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+
+function go(id){const el=document.getElementById('exp-'+id);if(el)el.scrollIntoView({block:'start'})}
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-go]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.go)}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;sel=b.dataset.m;try{localStorage.setItem('gu-m',sel)}catch(x){}render()});
+const setL=l=>{L=l;try{localStorage.setItem('gu-lang',l)}catch(x){}render()};
+$('#l-es').addEventListener('click',()=>setL('es'));$('#l-en').addEventListener('click',()=>setL('en'));
+const copy=n=>async()=>{const note=$('#note'+n);try{await navigator.clipboard.writeText('gerardo.a.urdaneta@gmail.com');note.textContent=T[L].copied}catch(e){note.textContent=T[L].manual}};
+$('#copy1').addEventListener('click',copy(1));$('#copy2').addEventListener('click',copy(2));
+render();
+}
+</script>
+</body>
+</html>
